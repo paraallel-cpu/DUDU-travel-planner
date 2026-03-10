@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>武汉樱花季四日深度游</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f9fafb;
+  color: #1f2937;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: linear-gradient(135deg, #fb7185, #ec4899);
+  color: #fff;
+  padding: 3rem 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.hero h1 { font-size: 2rem; font-weight: 900; letter-spacing: .05em; margin-bottom: .75rem; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .875rem; font-weight: 500; opacity: .92; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: .35rem;
+  background: rgba(255,255,255,.2); padding: .35rem .85rem; border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Container ===== */
+.container { max-width: 720px; margin: -1.5rem auto 0; padding: 0 1rem; position: relative; z-index: 1; }
+
+/* ===== Hotel Card ===== */
+.hotel-card {
+  background: #fff; border-radius: .75rem; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  padding: 1.5rem; border-top: 4px solid #fb7185; margin-bottom: 2rem;
+}
+.hotel-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.hotel-icon {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #ffe4e6;
+  display: flex; align-items: center; justify-content: center; color: #f43f5e; font-size: 1.2rem;
+}
+.hotel-header h2 { font-size: 1.2rem; font-weight: 700; }
+.hotel-name { font-size: 1.1rem; font-weight: 700; color: #312e81; margin-bottom: .25rem; }
+.hotel-loc { font-size: .8rem; color: #6b7280; display: flex; align-items: center; gap: .25rem; }
+.hotel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; font-size: .85rem; }
+.hotel-pros { background: #f0fdf4; border: 1px solid #dcfce7; border-radius: .5rem; padding: .85rem; }
+.hotel-cons { background: #fff7ed; border: 1px solid #ffedd5; border-radius: .5rem; padding: .85rem; }
+.hotel-pros .label { font-weight: 700; color: #15803d; margin-bottom: .35rem; }
+.hotel-cons .label { font-weight: 700; color: #c2410c; margin-bottom: .35rem; }
+.hotel-grid ul { list-style: disc; padding-left: 1.2rem; color: #374151; line-height: 1.7; }
+
+/* ===== Tabs ===== */
+.tabs-wrap {
+  background: #fff; border-radius: .75rem; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  border: 1px solid #f3f4f6; padding: .5rem; margin-bottom: 1.5rem;
+  position: sticky; top: 1rem; z-index: 20;
+  overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs { display: flex; gap: .5rem; min-width: max-content; }
+.tab-btn {
+  padding: .6rem 1.2rem; border-radius: .5rem; border: none; cursor: pointer;
+  font-weight: 700; font-size: .85rem; font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; transition: all .2s;
+  background: transparent; color: #6b7280;
+}
+.tab-btn:hover { background: #fff1f2; }
+.tab-btn.active { background: #f43f5e; color: #fff; box-shadow: 0 2px 8px rgba(244,63,94,.3); }
+.tab-btn .tab-date { font-size: .7rem; font-weight: 400; margin-top: .15rem; }
+.tab-btn.active .tab-date { color: #fecdd3; }
+
+/* ===== Day Content ===== */
+.day-panel { display: none; }
+.day-panel.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.content-card {
+  background: #fff; border-radius: .75rem; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  border: 1px solid #f3f4f6; padding: 1.5rem 2rem;
+}
+.day-header { border-bottom: 1px solid #f3f4f6; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.day-header h2 { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.day-badge {
+  background: #ffe4e6; color: #e11d48; padding: .2rem .65rem; border-radius: .35rem;
+  font-size: .8rem; font-weight: 900; letter-spacing: .08em;
+}
+.day-header .day-date { color: #6b7280; font-size: .85rem; margin-top: .5rem; }
+
+/* ===== Timeline ===== */
+.timeline { padding-left: .5rem; }
+.tl-item { display: flex; gap: 1rem; position: relative; }
+.tl-item:not(:last-child) .tl-line {
+  position: absolute; top: 2.5rem; left: 1.15rem; bottom: -1.25rem;
+  width: 2px; background: #fecdd3;
+}
+.tl-icon {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid #fecdd3; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; position: relative; z-index: 1; margin-top: .15rem;
+}
+.tl-body { flex: 1; padding-bottom: 2rem; }
+.tl-body.alert-box {
+  background: #fff1f2; border: 1px solid #fecdd3; border-radius: .5rem;
+  padding: 1rem; margin-bottom: .5rem;
+}
+.tl-time { font-size: .8rem; font-weight: 600; color: #e11d48; display: flex; align-items: center; gap: .35rem; margin-bottom: .25rem; }
+.tl-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .35rem; }
+.tl-desc { font-size: .875rem; color: #4b5563; line-height: 1.7; }
+
+/* ===== Tips ===== */
+.tips-card {
+  margin-top: 2rem; background: #eff6ff; border: 1px solid #dbeafe;
+  border-radius: .75rem; padding: 1.5rem;
+}
+.tips-card h3 { font-size: 1.05rem; font-weight: 700; color: #1e3a5f; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+.tips-card ol { list-style: none; counter-reset: tip; }
+.tips-card li { display: flex; gap: .5rem; margin-bottom: .75rem; font-size: .85rem; color: #1e40af; line-height: 1.7; }
+.tips-card li::before { counter-increment: tip; content: counter(tip) "."; font-weight: 700; color: #f43f5e; flex-shrink: 0; }
+.tips-card li strong { font-weight: 700; }
+
+/* ===== Footer ===== */
+.footer { text-align: center; color: #9ca3af; font-size: .75rem; margin-top: 3rem; padding-bottom: 1.5rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.5rem; }
+  .hotel-grid { grid-template-columns: 1fr; }
+  .content-card { padding: 1.25rem; }
+  .tab-btn { padding: .5rem .9rem; font-size: .8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>🌸 武汉樱花季四日深度游</h1>
+    <div class="hero-tags">
+      <span class="hero-tag">📅 3月21日 - 3月25日</span>
+      <span class="hero-tag">🚄 汉口站往返</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Hotel -->
+  <div class="hotel-card">
+    <div class="hotel-header">
+      <div class="hotel-icon">⭐</div>
+      <h2>强烈推荐酒店大本营</h2>
+    </div>
+    <div class="hotel-name">武汉黄鹤楼长江大桥漫心酒店</div>
+    <div class="hotel-loc">📍 武昌区 · 距离核心景区极近</div>
+    <div class="hotel-grid">
+      <div class="hotel-pros">
+        <div class="label">✅ 优势：</div>
+        <ul>
+          <li>位置绝佳：去武昌7个景点都极近，免去跨江舟车劳顿。</li>
+          <li>品质优越：2021年开业，设施新，智能化客房体验好。</li>
+          <li>超高性价比：高档体验只需均价330元左右。</li>
+        </ul>
+      </div>
+      <div class="hotel-cons">
+        <div class="label">⚠️ 提示：</div>
+        <ul>
+          <li>距离地铁站步行需10分钟（但在武昌核心区内直接打车起步价即可，影响不大）。</li>
+          <li>首尾日往返汉口站距离稍远。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn" data-day="day0"><span>Day 0</span><span class="tab-date">3月21日</span></button>
+      <button class="tab-btn active" data-day="day1"><span>Day 1</span><span class="tab-date">3月22日</span></button>
+      <button class="tab-btn" data-day="day2"><span>Day 2</span><span class="tab-date">3月23日</span></button>
+      <button class="tab-btn" data-day="day3"><span>Day 3</span><span class="tab-date">3月24日</span></button>
+      <button class="tab-btn" data-day="day4"><span>Day 4</span><span class="tab-date">3月25日</span></button>
+    </div>
+  </div>
+
+  <!-- Day Panels -->
+  <div class="content-card">
+
+    <!-- Day 0 -->
+    <div class="day-panel" id="day0">
+      <div class="day-header">
+        <h2><span class="day-badge">Day 0</span> 初游江城，夜抵武汉</h2>
+        <div class="day-date">3月21日 (周六)</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">🚄</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 21:33</div>
+            <div class="tl-title">抵达汉口站</div>
+            <div class="tl-desc">乘坐高铁顺利抵达武汉。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-icon">🏨</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 22:30</div>
+            <div class="tl-title">前往酒店办理入住</div>
+            <div class="tl-desc">建议直接打车（稍贵但省心）或乘坐地铁前往武昌的【武汉黄鹤楼长江大桥漫心酒店】办理入住，好好休息，准备接下来的特种兵/深度游。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-panel active" id="day1">
+      <div class="day-header">
+        <h2><span class="day-badge">Day 1</span> 武昌经典地标与汉口夜风</h2>
+        <div class="day-date">3月22日 (周日)</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">📸</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 上午</div>
+            <div class="tl-title">黄鹤楼</div>
+            <div class="tl-desc">建议从南门进，一路往上走，登楼俯瞰长江大桥和滚滚长江。（游览约2小时）</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">☕</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 中午</div>
+            <div class="tl-title">户部巷</div>
+            <div class="tl-desc">从黄鹤楼下来步行前往。作为游客可以打卡尝尝蔡林记热干面、三鲜豆皮、排骨藕汤等地道"过早"美食。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">📷</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 下午</div>
+            <div class="tl-title">昙华林</div>
+            <div class="tl-desc">步行或骑行前往。这里有很多文艺的百年老建筑、咖啡馆和特色小店，非常适合拍照打卡。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">⛴️</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 傍晚</div>
+            <div class="tl-title">中华路码头 (轮渡)</div>
+            <div class="tl-desc">花1.5元买一张武汉轮渡的普通客票，坐船跨越长江前往汉口的【武汉关码头】。体验江湖气息，看绝美日落。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-icon">🌙</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 晚上</div>
+            <div class="tl-title">江汉路步行街</div>
+            <div class="tl-desc">下船后顺势逛江汉路，感受汉口租界区的繁华与夜景。最后乘坐地铁返回武昌的酒店。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-panel" id="day2">
+      <div class="day-header">
+        <h2><span class="day-badge">Day 2</span> 樱花之约与光谷夜游</h2>
+        <div class="day-date">3月23日 (周一)</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">🌸</div>
+          <div class="tl-body alert-box">
+            <div class="tl-time">🕐 上午</div>
+            <div class="tl-title">武汉大学</div>
+            <div class="tl-desc">3月下旬大概率正是武大樱花盛开的季节！<strong>【注意：樱花季武大实行严格预约制，需提前3天在官方微信公众号抢票。如果没抢到，直接去东湖樱花园】</strong></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">☀️</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 下午</div>
+            <div class="tl-title">东湖风景区</div>
+            <div class="tl-desc">东湖非常大，建议选择东湖绿道骑行，或者直接前往东湖樱花园（规模更大、更震撼）。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-icon">🌙</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 晚上</div>
+            <div class="tl-title">光谷广场</div>
+            <div class="tl-desc">乘坐地铁前往。打卡非常有异域风情的光谷步行街（多莫大教堂、风情街等），这里的夜景灯光非常出片。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-panel" id="day3">
+      <div class="day-header">
+        <h2><span class="day-badge">Day 3</span> 楚文化、名楼与租界岁月</h2>
+        <div class="day-date">3月24日 (周二)</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">🏛️</div>
+          <div class="tl-body alert-box">
+            <div class="tl-time">🕐 上午</div>
+            <div class="tl-title">湖北省博物馆</div>
+            <div class="tl-desc">必看镇馆之宝：曾侯乙编钟、越王勾践剑。建议买票看一场编钟表演。<strong>【注意：必须提前5-7天在公众号预约】</strong></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">☕</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 中午</div>
+            <div class="tl-title">午餐时间</div>
+            <div class="tl-desc">在省博附近或楚河汉街吃午餐。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">📸</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 下午</div>
+            <div class="tl-title">晴川阁</div>
+            <div class="tl-desc">打车或公交跨江前往汉阳区。这里与黄鹤楼隔江相望，红墙灰瓦非常古风，游客相对较少，是个宝藏打卡地。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-icon">🌙</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 晚上</div>
+            <div class="tl-title">黎黄陂路</div>
+            <div class="tl-desc">前往汉口的"街头博物馆"，保留了大量租界时期的洋房。整条街都是情调满满的咖啡馆和餐厅，在此享用晚餐结束一天。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-panel" id="day4">
+      <div class="day-header">
+        <h2><span class="day-badge">Day 4</span> 异域佛寺与返程</h2>
+        <div class="day-date">3月25日 (周三)</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">📸</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 08:30</div>
+            <div class="tl-title">古德寺</div>
+            <div class="tl-desc">早上前往汉口的古德寺。融合了欧亚宗教建筑特色，国内罕见，拍照非常出片。建议早点去，光线好且人少。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">⚠️</div>
+          <div class="tl-body alert-box">
+            <div class="tl-time">🕐 11:00</div>
+            <div class="tl-title">退房与行李</div>
+            <div class="tl-desc">准备前往火车站。<strong>强烈建议早上退房时直接带上行李，将行李寄存在古德寺附近或汉口站，以免走回头路回武昌。</strong></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-icon">📍</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 11:30</div>
+            <div class="tl-title">抵达汉口站</div>
+            <div class="tl-desc">到达火车站，可以在站内简单就餐，准备返程。</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-icon">🚄</div>
+          <div class="tl-body">
+            <div class="tl-time">🕐 13:43</div>
+            <div class="tl-title">乘坐 D958 返回</div>
+            <div class="tl-desc">乘坐高铁返回苏州，结束愉快的武汉之旅。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-card -->
+
+  <!-- Tips -->
+  <div class="tips-card">
+    <h3>⚠️ 行前必看贴士</h3>
+    <ol>
+      <li><strong>赏樱与看展必须预约：</strong> 3月下旬武大和省博游客极多，请务必提前设置闹钟抢票。省博提前5-7天，武大提前3天。</li>
+      <li><strong>交通出行：</strong> 武汉市面积很大，主要景点间建议使用"武汉地铁"（可在支付宝/微信开通乘车码）。</li>
+      <li><strong>特色美食：</strong> 不要错过"过早"文化。热干面、面窝、糊汤粉、三鲜豆皮，以及晚上的小龙虾和鸭脖。</li>
+    </ol>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>祝您在武汉度过一个愉快的樱花之旅 🌸</p>
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.day).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
